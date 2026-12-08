@@ -1,0 +1,24 @@
+{
+  "name": "self-media-workplace",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @ws/server --filter @ws/web dev",
+    "dev:web": "pnpm --filter @ws/web dev",
+    "dev:server": "pnpm --filter @ws/server dev",
+    "build": "pnpm -r --filter './packages/*' build && pnpm --filter @ws/web build && pnpm --filter @ws/server build",
+    "start": "pnpm --filter @ws/server start",
+    "db:generate": "pnpm --filter @ws/db generate",
+    "db:migrate": "pnpm --filter @ws/db migrate",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r --if-present test"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,61 @@
+CREATE TABLE IF NOT EXISTS `reference_bloggers` (
+	`id` text PRIMARY KEY NOT NULL,
+	`account_id` text NOT NULL,
+	`platform` text NOT NULL,
+	`external_user_id` text NOT NULL,
+	`nickname` text NOT NULL,
+	`handle` text,
+	`avatar_url` text,
+	`local_avatar_path` text,
+	`bio` text,
+	`homepage_url` text NOT NULL,
+	`followers_count` integer,
+	`likes_count` integer,
+	`notes_count` integer,
+	`tags` text DEFAULT '[]' NOT NULL,
+	`note` text,
+	`last_collected_at` text,
+	`created_at` text DEFAULT (datetime('now')) NOT NULL,
+	`updated_at` text DEFAULT (datetime('now')) NOT NULL,
+	FOREIGN KEY (`account_id`) REFERENCES `accounts`(`id`) ON UPDATE no action ON DELETE cascade
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX IF NOT EXISTS `reference_bloggers_account_platform_user_idx` ON `reference_bloggers` (`account_id`,`platform`,`external_user_id`);
+--> statement-breakpoint
+CREATE TABLE IF NOT EXISTS `reference_items` (
+	`id` text PRIMARY KEY NOT NULL,
+	`account_id` text NOT NULL,
+	`blogger_id` text,
+	`kind` text NOT NULL,
+	`platform` text NOT NULL,
+	`external_id` text,
+	`source_url` text NOT NULL,
+	`dedup_key` text NOT NULL,
+	`title` text NOT NULL,
+	`author_name` text,
+	`author_handle` text,
+	`author_avatar_url` text,
+	`author_homepage_url` text,
+	`excerpt` text,
+	`content_md` text DEFAULT '' NOT NULL,
+	`cover_url` text,
+	`local_cover_path` text,
+	`media_json` text DEFAULT '[]' NOT NULL,
+	`stats_json` text DEFAULT '{}' NOT NULL,
+	`comments_json` text DEFAULT '[]' NOT NULL,
+	`tags` text DEFAULT '[]' NOT NULL,
+	`analysis_json` text DEFAULT '{}' NOT NULL,
+	`starred` integer DEFAULT false NOT NULL,
+	`published_at` text,
+	`captured_at` text NOT NULL,
+	`launched_topic_id` text,
+	`launched_content_id` text,
+	`created_at` text DEFAULT (datetime('now')) NOT NULL,
+	`updated_at` text DEFAULT (datetime('now')) NOT NULL,
+	FOREIGN KEY (`account_id`) REFERENCES `accounts`(`id`) ON UPDATE no action ON DELETE cascade,
+	FOREIGN KEY (`blogger_id`) REFERENCES `reference_bloggers`(`id`) ON UPDATE no action ON DELETE set null,
+	FOREIGN KEY (`launched_topic_id`) REFERENCES `topics`(`id`) ON UPDATE no action ON DELETE set null,
+	FOREIGN KEY (`launched_content_id`) REFERENCES `contents`(`id`) ON UPDATE no action ON DELETE set null
+);
+--> statement-breakpoint
+CREATE UNIQUE INDEX IF NOT EXISTS `reference_items_account_dedup_idx` ON `reference_items` (`account_id`,`dedup_key`);

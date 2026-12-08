@@ -1,0 +1,370 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Base UI 的 Tabs / Separator 只输出 data-orientation，不输出 data-horizontal。
+   这里把简写变体映射到真实属性，否则组件里的 data-horizontal:* 全部失效。 */
+@custom-variant data-horizontal (&[data-orientation="horizontal"]);
+@custom-variant data-vertical (&[data-orientation="vertical"]);
+
+:root,
+html[data-theme="light"] {
+  --bg: #f7f7f8;
+  --fg: #18181b;
+  /* 01 §9.2：次要文字要 ≥4.5:1；原 #71717a 在 #f7f7f8 上只有 4.51，压到#52525B 一档 */
+  --muted: #52525b;
+  --card: #ffffff;
+  --border: #e4e4e7;
+  --primary: #4338ca;
+  --primary-subtle: #eef2ff;
+  --success: #046537;
+  --attention: #b45309;
+  --attention-strong: #92400e;
+  --attention-subtle: #fffbeb;
+  --danger: #b91c1c;
+  --info: #1d4ed8;
+  --c-xhs: #4338ca;
+  --c-gzh: #4f46e5;
+  --acct: var(--c-xhs);
+  --acct-soft: color-mix(in srgb, var(--acct) 14%, white);
+  /* 账号色文字放在浅色底上要够深 */
+  --acct-text: color-mix(in srgb, var(--acct) 82%, #18181b);
+  --acct-fg: #ffffff;
+  --sidebar: #fafafa;
+  --agent: #fafafa;
+
+  /* ---- shadcn/ui 语义变量（映射到本项目既有 token，不另起一套配色）----
+   * 命名遵循 shadcn 标准：--muted 是「弱背景」，--muted-foreground 是「弱文字」。
+   * 现有代码里 text-muted 一律指次要文字色，已统一改名为 text-muted-foreground，
+   * 这样两套组件的语义完全对齐，不会出现「文字用背景色」的错色。
+   */
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card-foreground: var(--fg);
+  --muted-background: var(--border);
+  --muted-foreground: var(--muted);
+  --popover: var(--card);
+  --popover-foreground: var(--fg);
+  --primary-foreground: #ffffff;
+  --secondary: var(--border);
+  --secondary-foreground: var(--fg);
+  --accent: var(--acct-soft);
+  --accent-foreground: var(--acct-text);
+  --destructive: var(--danger);
+  --destructive-foreground: #ffffff;
+  --success-foreground: #ffffff;
+  --input: var(--border);
+  --ring: var(--primary);
+  --radius: 0.5rem;
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+html[data-theme="dark"] {
+  --bg: #0b0b0f;
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+  --card: #111114;
+  --border: #3f3f46;
+  --primary: #818cf8;
+  --primary-subtle: #1e1b4b;
+  --success: #34d399;
+  --attention: #fbbf24;
+  --attention-strong: #fcd34d;
+  --attention-subtle: #422006;
+  --danger: #f87171;
+  --info: #60a5fa;
+  --c-xhs: #818cf8;
+  --c-gzh: #a5b4fc;
+  --acct-fg: #0b0b0f;
+  /* 深色下底本身很深，账号色可以直接用 */
+  --acct-text: var(--acct);
+  --sidebar: #0f0f14;
+  --agent: #0f0f14;
+
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card-foreground: var(--fg);
+  --muted-background: var(--border);
+  --muted-foreground: var(--muted);
+  --popover: var(--card);
+  --popover-foreground: var(--fg);
+  --primary-foreground: #0b0b0f;
+  --secondary: var(--border);
+  --secondary-foreground: var(--fg);
+  --accent: var(--acct-soft);
+  --accent-foreground: var(--acct-text);
+  --destructive: var(--danger);
+  --destructive-foreground: #0b0b0f;
+  --success-foreground: #0b0b0f;
+  --input: var(--border);
+  --ring: var(--primary);
+}
+
+html[data-acct="gzh"] {
+  --acct: var(--c-gzh);
+  --acct-soft: color-mix(in srgb, var(--acct) 16%, var(--card));
+}
+
+html[data-acct="xhs"] {
+  --acct: var(--c-xhs);
+  --acct-soft: color-mix(in srgb, var(--acct) 14%, var(--card));
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  /* --color-muted 按 shadcn 语义是「弱背景」；次要文字用 --color-muted-foreground */
+  --color-muted: var(--muted-background);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-success: var(--success);
+  --color-attention: var(--attention);
+  --color-attention-strong: var(--attention-strong);
+  --color-attention-subtle: var(--attention-subtle);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-acct: var(--acct);
+  --color-acct-soft: var(--acct-soft);
+  --color-acct-fg: var(--acct-fg);
+  --color-acct-text: var(--acct-text);
+  --color-sidebar: var(--sidebar);
+  --color-agent: var(--agent);
+  /* ---- shadcn/ui 语义 token ---- */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-background: var(--muted-background);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success-foreground: var(--success-foreground);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  /* 03 §4：系统字体栈，不依赖 Google Fonts（国内可能加载失败） */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei",
+    "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/*
+ * 侧栏宽度由一个变量控制，折叠只改这一个值：
+ * 主内容区靠 grid 的 `1fr` 自动吃掉剩余宽度，不需要任何 JS 计算，
+ * 也就不会出现「侧栏动画到一半、主区还按旧宽度排版」的错位。
+ *
+ * transition 直接写在 grid-template-columns 上（两端都是确定的 length），
+ * 主区宽度随之同步过渡；不写 transition 也能正确布局，只是没有动画。
+ */
+.app-shell {
+  --sidebar-w: 260px;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  /* 顶栏已移除：整体只有一行，副栏与主区共享剩余高度。 */
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+  position: relative;
+  transition: grid-template-columns 180ms ease;
+}
+
+.app-shell[data-sidebar="collapsed"] {
+  --sidebar-w: 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell {
+    transition: none;
+  }
+}
+
+.workspace-topbar {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.app-shell > aside {
+  grid-column: 1;
+  grid-row: 1;
+  min-height: 0;
+}
+
+.app-shell > main {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 0;
+}
+
+/*
+ * Agent 已从 grid 第三列迁到右下角悬浮按钮 + 浮窗/弹窗（方案 A + B）。
+ * 原先的 .agent-open / .agent-wide 列宽、.agent-resizer 拖拽把手、
+ * .agent-backdrop 窄屏遮罩整套规则已不再使用，故移除。
+ */
+@media (max-width: 1180px) {
+  .app-shell {
+    --sidebar-w: 240px;
+  }
+  /* 窄屏也必须能折叠：折叠后同样是 56px 窄条 */
+  .app-shell[data-sidebar="collapsed"] {
+    --sidebar-w: 56px;
+  }
+}
+
+.app-outlet {
+  padding-inline-end: min(var(--agent-float-w, 0px), max(0px, calc(100% - 40rem)));
+  container-type: inline-size;
+}
+
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
+  .app-shell > main { grid-column: 1; }
+  .app-outlet { padding-inline-end: 0; }
+}
+
+/* 双栏预览取决于正文实际宽度，而非包含侧栏和助手的窗口宽度。 */
+@container (min-width: 58rem) {
+  .creation-preview-grid { grid-template-columns: minmax(0, 1fr) 390px; }
+}
+@container (max-width: 40rem) {
+  .page-scroll, .creation-scroll, .creation-header { padding-inline: .75rem; }
+  .creation-page { display: block; overflow: auto; }
+  .creation-scroll { overflow: visible; }
+  .creation-page :where(button, input, select, textarea) { max-width: 100%; }
+  .creation-scroll button { white-space: normal; height: auto; min-height: 1.75rem; }
+  .creation-scroll :is(.min-w-56, .min-w-60) { min-width: 0; }
+  .creation-scroll .flex.justify-between { flex-wrap: wrap; }
+}
+@media (max-height: 520px) {
+  .creation-page { display: block; overflow: auto; }
+  .creation-scroll { overflow: visible; }
+}
+
+/*
+ * 「章鱼小助手」非模态浮窗。
+ *
+ * 位置与尺寸由 useAgentFloat 以内联 left/top/width/height 控制（可拖动可缩放），
+ * 这里只负责那些不适合写在 JS 里的观感细节：
+ *   - 缩放握把用两条斜线示意，避免额外引入图标；
+ *   - 浮窗自身不做 backdrop-filter，否则内部下拉菜单会被裁进新的层叠上下文。
+ */
+.agent-float-resize::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted-foreground);
+  border-bottom: 2px solid var(--muted-foreground);
+  border-bottom-right-radius: 2px;
+  opacity: 0.45;
+  transition: opacity 0.15s ease;
+}
+.agent-float-resize:hover::after {
+  opacity: 0.9;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * 键盘焦点统一可见（01 §9.2 / skill Focus States）。
+ *
+ * 这条规则必须放在 @layer base 里（不能留在层外）：
+ * CSS cascade layer 规定「层外样式优先级高于任何 @layer」，
+ * 留在层外会压过 Tailwind @layer utilities 里的 outline-none / outline-hidden，
+ * 导致组件无法关闭自身的焦点环 —— 这正是 Agent 输入框「双框」的根因。
+ * 放进 base 层后优先级低于 utilities，组件的 outline-hidden 才真正生效。
+ *
+ * 放在 base 层也意味着：凡是自带 focus-visible:ring 的组件（shadcn 的
+ * button / input / textarea / select / switch 等）由自己的 ring 负责焦点提示，
+ * 本规则只作为「兜底」覆盖那些没有自带 ring 的原生元素
+ * （原生 a[href]、原生 <select>、dropdown-menu-trigger 等）。
+ *
+ * InputGroup 的控件不在本规则覆盖范围内：它们的焦点提示由外层容器画
+ * （border-ring + ring-3），控件自己画 outline 就会变成「双框」。
+ */
+@layer base {
+  :where(a, button, [role="button"], input, select, textarea):not([data-slot="input-group-control"]):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+.sidebar-nav:hover::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+
+/* Tab 面板切换入场：轻微上移 + 淡入，160ms 内完成，不阻塞交互 */
+@keyframes tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.tab-enter {
+  animation: tab-enter 0.16s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

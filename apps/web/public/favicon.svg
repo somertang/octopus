@@ -1,0 +1,16 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="octo-favicon-grad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#818CF8" />
+      <stop offset="50%" stopColor="#4F46E5" />
+      <stop offset="100%" stopColor="#312E81" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="#0E0E14" />
+  <rect x="2.5" y="2.5" width="27" height="27" rx="7.5" stroke="url(#octo-favicon-grad)" stroke-width="2" />
+  <path d="M8 8C11 12 12 14 16 14C20 14 21 12 24 8" stroke="url(#octo-favicon-grad)" stroke-width="2" stroke-linecap="round" />
+  <path d="M8 24C11 20 12 18 16 18C20 18 21 20 24 24" stroke="url(#octo-favicon-grad)" stroke-width="2" stroke-linecap="round" />
+  <path d="M8 16H24" stroke="url(#octo-favicon-grad)" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 3" />
+  <circle cx="16" cy="16" r="3.2" fill="#818CF8" />
+  <circle cx="16" cy="16" r="1.2" fill="#FFFFFF" />
+</svg>

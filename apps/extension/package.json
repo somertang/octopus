@@ -1,0 +1,18 @@
+{
+  "name": "@ws/extension",
+  "version": "0.4.3",
+  "private": true,
+  "type": "module",
+  "description": "Octopus 采集助手：将小红书笔记、对标博主、知乎回答、公众号文章及网页金句片段一键剪藏至 Octopus 参考库。",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "zip": "node scripts/build.mjs && cd dist && zip -r ../octopus-extension.zip ."
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3"
+  }
+}

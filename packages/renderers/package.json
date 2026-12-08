@@ -1,0 +1,7 @@
+{
+  "name": "@ws/renderers",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Placeholder for XHS card templates and WeChat layout themes (M2/M3)."
+}

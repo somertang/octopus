@@ -1,0 +1,42 @@
+node_modules
+dist
+build
+.turbo
+*.log
+.env
+.env.local
+.DS_Store
+data/*.db
+data/*.db-*
+# 本地凭据加密密钥（公众号 AppSecret 等），绝不入库
+data/.secret
+data/assets/
+data/chrome-profiles/
+data/plugin-runs/
+data/project-assets/
+data/project-exports/
+data/adaptation-exports/
+data/imports/
+data/exports/
+data/backups/
+.backups/
+# 网关密钥迁移备份含数据库与加密密钥，禁止入库
+reports/*-gateway-secret-encryption-*/
+# 运维/回归/升级快照含数据库或外部凭据，禁止入库
+reports/workbench-reset-*/
+reports/wechat-mp-rss-upgrade-*/
+reports/**/final-backup/*.db
+reports/**/final-backup/*.db-*
+*.db.before
+*.db.before-*
+reports/**/*.db
+reports/**/*.db-*
+tmp/
+apps/web/dist
+apps/server/dist
+packages/*/dist
+*.tsbuildinfo
+.vite
+coverage
+playwright-report
+test-results

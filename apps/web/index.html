@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN" data-acct="xhs" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Octopus - 多平台创作者工作台</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/octopus-logo.png" />
+    <!--
+      在 React 挂载前先套用上次的主题，避免深色用户刷新时闪一下白屏。
+      与 workspace.tsx 的 THEME_KEY 保持一致。
+    -->
+    <script>
+      try {
+        var t = localStorage.getItem("ws.theme");
+        if (t === "dark") document.documentElement.dataset.theme = "dark";
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

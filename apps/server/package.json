@@ -1,0 +1,37 @@
+{
+  "name": "@ws/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "mcp": "tsx src/mcp-server.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "test:isolated": "node scripts/run-isolated-verify.mjs",
+    "p3b:archive": "tsx scripts/p3b-archive.ts",
+    "test:p3b3": "tsx scripts/verify-p3b3-archive.ts",
+    "test:p3b5": "tsx scripts/verify-p3b5-retirement.ts"
+  },
+  "dependencies": {
+    "tsx": "^4.20.6",
+    "@hono/node-server": "^1.19.5",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@ws/core": "workspace:*",
+    "@ws/db": "workspace:*",
+    "@ws/shared": "workspace:*",
+    "@ws/wechat": "workspace:*",
+    "ai": "^7.0.177",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.44.7",
+    "hono": "^4.10.4",
+    "qrcode": "^1.5.4",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.12",
+    "@types/qrcode": "^1.5.6",
+    "typescript": "^5.9.3"
+  }
+}

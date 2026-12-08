@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>设置首屏与键盘验收（隔离）</title><body>
+<output id="result" aria-live="polite">正在运行隔离验收…</output>
+<script type="module">
+// 只在开发服务器加载；在应用初始化前接管 fetch，不会落到实际业务 API。
+if (self === top) {
+  const frame = document.createElement('iframe'); frame.title = '800×560 设置页'; frame.style.cssText = 'display:block;width:800px;height:560px;border:0';
+  frame.src = location.pathname + '?frame'; document.body.append(frame);
+  window.addEventListener('message', e => { if(e.origin === location.origin && e.source === frame.contentWindow) document.querySelector('output').textContent = JSON.stringify(e.data); });
+} else {
+  const send = data => parent.postMessage(data, location.origin);
+  const account = { id:'isolated',slug:'sample',name:'隔离绑定',platform:'douyin',platformLabel:'抖音',status:'active',workspaceId:'s',ch:'测',codePrefix:'EP',nextNo:1,specsCount:0,contentsCount:0 };
+  const catalog = {gateways:[{id:'fixture-gw',name:'样本网关',protocol:'openai',requestProtocol:'chat_completions',hasApiKey:false,baseUrl:'https://example.invalid'}],models:['sample-a','sample-b'].map(k=>({key:k,modelId:k,gatewayId:'fixture-gw',provider:'fixture',category:'text'})),defaults:Object.fromEntries(['text','image','speech','video','transcription'].map(k=>[k,{gatewayId:null,modelKey:null}]))};
+  let writes = 0;
+  window.fetch = async (input, init) => {
+    const p=new URL(input instanceof Request ? input.url : input,location.origin).pathname;
+    let data={ok:true,items:[],tasks:[],events:[],topics:[],relations:[],sources:[]};
+    if (p==='/api/accounts') data={accounts:[account],relations:[]};
+    if (p==='/api/spaces') data={spaces:[{id:'s',slug:'s',name:'测试',accounts:[account],pendingCount:0,styleRefAssetIds:[]}]};
+    if (p==='/api/settings') data={lastAccount:'sample',gateway:{modelPrices:{},costApprovalThresholdUsd:1}};
+    if (p.includes('doctor')) data={ok:true,report:{items:[],overall:'ok'}};
+    if (p==='/api/model-catalog') data=catalog;
+    if(p==='/api/model-catalog/defaults' && init?.method==='PATCH'){writes++;Object.assign(catalog.defaults.text,JSON.parse(init.body));data=catalog;}
+    return Response.json(data);
+  };
+  try {
+    history.replaceState({},'', '/settings'); document.body.innerHTML='<div id="root"></div>';
+    await import('/src/main.tsx');
+    const wait=async f=>{for(let i=0;i<160;i++){const v=f();if(v)return v;await new Promise(r=>setTimeout(r,30));}throw Error('未出现预期状态：'+f);};
+    const check=(v,m)=>{if(!v)throw Error(m);}; const key=(el,k)=>el.dispatchEvent(new KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}));
+    const opener=await wait(()=>document.querySelector('button[aria-label="默认模型"]')); const gateway=document.querySelector('#catalog-default-gateway');
+    const rect=el=>{const {x,y,right,bottom}=el.getBoundingClientRect();check(x>=0&&y>=0&&right<=innerWidth&&bottom<=innerHeight,'默认控件未完全进入首屏');return {x,y,bottom};};
+    const bounds=[rect(gateway),rect(opener)];
+    opener.focus();key(opener,'ArrowDown');let box=await wait(()=>document.querySelector('input[role="combobox"]'));
+    key(box,'Escape');await wait(()=>document.activeElement===opener && !document.querySelector('[role="listbox"]')); check(!writes,'取消触发写入');
+    key(opener,'ArrowDown');box=await wait(()=>document.querySelector('input[role="combobox"]'));
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(box,'sample');box.dispatchEvent(new Event('input',{bubbles:true}));
+    await wait(()=>document.querySelectorAll('[role="option"]').length===2);key(box,'ArrowDown');await wait(()=>document.getElementById(box.getAttribute('aria-activedescendant'))?.textContent.includes('sample-b'));
+    key(box,'Enter');await wait(()=>writes===1&&document.activeElement===opener);check(catalog.defaults.text.modelKey==='sample-b','选中了错误模型');
+    send({ok:true,viewport:[innerWidth,innerHeight],gatewayAndModel:bounds,cancelWrites:0,confirmWrites:writes,selected:catalog.defaults.text.modelKey,returnFocus:true});
+  }catch(e){send({ok:false,error:String(e)});}
+}
+</script></body></html>

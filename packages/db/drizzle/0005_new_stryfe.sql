@@ -1,0 +1,1 @@
+ALTER TABLE `radar_items` ADD `starred` integer DEFAULT false NOT NULL;

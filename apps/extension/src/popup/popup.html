@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <img class="brand-img-light" src="../icons/logo-light-64.png" alt="Octopus Logo" width="20" height="20" />
+          <img class="brand-img-dark" src="../icons/logo-dark-64.png" alt="Octopus Logo" width="20" height="20" />
+        </span>
+        <span>Octopus 剪藏助手</span>
+        <span id="ver" class="ver"></span>
+      </div>
+      <div id="status" class="status">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">连接中…</span>
+      </div>
+    </header>
+
+    <section class="row-between">
+      <label for="account" class="inline-label">归属账号</label>
+      <select id="account" class="compact-select"></select>
+    </section>
+
+    <section class="preview-card">
+      <div class="preview-meta">
+        <span id="page-kind" class="badge">识别中…</span>
+        <span id="page-stats" class="stats-text"></span>
+        <span id="existing-badge" class="badge ok hidden">✓ 已收录</span>
+      </div>
+
+      <div class="title-row">
+        <input id="title-input" type="text" placeholder="文章或笔记标题…" />
+        <button id="star-btn" type="button" class="icon-btn" title="标星收藏">★</button>
+      </div>
+
+      <div id="selection-switch" class="selection-banner hidden">
+        <label class="checkbox-label">
+          <input id="selection-only" type="checkbox" />
+          <span id="selection-summary">仅保存当前选中的金句片段</span>
+        </label>
+      </div>
+
+      <div id="clip-fields">
+        <div class="field">
+          <input
+            id="tags-input"
+            type="text"
+            placeholder="标签（逗号分隔，如：避坑, 选题灵感）"
+          />
+        </div>
+        <div class="field">
+          <textarea
+            id="notes-input"
+            rows="2"
+            placeholder="随手写下批注：这篇的开头钩子、论据或可借鉴角度…"
+          ></textarea>
+        </div>
+      </div>
+    </section>
+
+    <button id="capture" class="primary">收入 Octopus 参考库</button>
+    <div id="message" class="message"></div>
+
+    <footer>
+      <span class="hotkey-hint">快捷键 <kbd>Alt+S</kbd> 秒存 · 网页划词可存金句</span>
+      <a href="#" id="open-app">打开参考库 ↗</a>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "@ws/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.93",
+    "@napi-rs/canvas": "^1.2.1",
+    "@ws/db": "workspace:*",
+    "@ws/shared": "workspace:*",
+    "ai": "^7.0.177",
+    "archiver": "^8.0.0",
+    "cheerio": "^1.2.0",
+    "drizzle-orm": "^0.44.7",
+    "fast-xml-parser": "^5.12.1",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/archiver": "^8.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

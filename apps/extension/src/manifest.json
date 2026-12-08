@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Octopus 采集助手",
+  "version": "0.4.3",
+  "description": "将小红书笔记、对标博主、知乎回答、公众号文章及网页金句片段一键剪藏至 Octopus 参考库。",
+  "permissions": ["activeTab", "contextMenus", "scripting", "storage", "tabs"],
+  "host_permissions": [
+    "http://127.0.0.1:8787/*",
+    "http://localhost:8787/*",
+    "https://*.xiaohongshu.com/*",
+    "https://*.rednote.com/*",
+    "https://*.xhscdn.com/*",
+    "https://*.zhihu.com/*",
+    "https://mp.weixin.qq.com/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Octopus 采集助手（Alt+S 快速剪藏）",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "commands": {
+    "quick-capture": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "Alt+S"
+      },
+      "description": "一键保存当前页或选中金句到 Octopus 参考库"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.xiaohongshu.com/*", "https://*.rednote.com/*"],
+      "js": ["content/xhs-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/page-observer.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

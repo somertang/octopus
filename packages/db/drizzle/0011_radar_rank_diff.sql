@@ -1,0 +1,1 @@
+ALTER TABLE `radar_items` ADD `rank_diff` integer;
